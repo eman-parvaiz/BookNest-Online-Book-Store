@@ -1,0 +1,23 @@
+@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="hero mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">BookNest</h1>
+            <p class="lead">Discover textbooks, programming guides, AI references, database books, and software engineering essentials in one responsive MVC application.</p>
+            <a class="btn btn-warning btn-lg" asp-controller="Books" asp-action="Index">Browse Books</a>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-stack">
+                <div>C#</div><div>SQL</div><div>AI</div><div>MVC</div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Featured Books</h2>
+    <a asp-controller="Books" asp-action="Index">View all</a>
+</div>
+<partial name="~/Views/Books/_BookCards.cshtml" model="Model" />

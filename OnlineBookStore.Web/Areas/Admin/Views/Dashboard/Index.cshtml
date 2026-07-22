@@ -1,0 +1,62 @@
+@using System.Text.Json
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var orderLabels = Model.OrderAmountByStatus.Select(x => x.Label);
+    var orderValues = Model.OrderAmountByStatus.Select(x => x.Value);
+    var categoryLabels = Model.BooksByCategory.Select(x => x.Label);
+    var categoryValues = Model.BooksByCategory.Select(x => x.Value);
+    var topBookLabels = Model.TopSellingBooks.Select(x => x.Label);
+    var topBookValues = Model.TopSellingBooks.Select(x => x.Value);
+}
+<h1 class="h3 mb-4">Admin Dashboard</h1>
+<div class="row g-4">
+    <div class="col-md-3"><div class="card metric-card"><div class="card-body"><span>Total Books</span><strong>@Model.TotalBooks</strong></div></div></div>
+    <div class="col-md-3"><div class="card metric-card"><div class="card-body"><span>Total Customers</span><strong>@Model.TotalCustomers</strong></div></div></div>
+    <div class="col-md-3"><div class="card metric-card"><div class="card-body"><span>Total Orders</span><strong>@Model.TotalOrders</strong></div></div></div>
+    <div class="col-md-3"><div class="card metric-card"><div class="card-body"><span>Total Revenue</span><strong>$@Model.TotalRevenue.ToString("0.00")</strong></div></div></div>
+</div>
+<div class="row g-3 mt-4">
+    <div class="col-md-4"><a class="btn btn-primary w-100" asp-area="Admin" asp-controller="Books" asp-action="Index">Manage Books</a></div>
+    <div class="col-md-4"><a class="btn btn-primary w-100" asp-area="Admin" asp-controller="Orders" asp-action="Index">Manage Orders</a></div>
+    <div class="col-md-4"><a class="btn btn-primary w-100" asp-area="Admin" asp-controller="Users" asp-action="Index">Manage Users</a></div>
+</div>
+<div class="row g-4 mt-2">
+    <div class="col-lg-6">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h2 class="h5">Total Amount of Orders</h2>
+                <canvas id="orderAmountChart" height="180"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h2 class="h5">Books by Categories</h2>
+                <canvas id="booksByCategoryChart" height="180"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h2 class="h5">Top 5 Selling Books</h2>
+                <canvas id="topSellingBooksChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        window.dashboardCharts = {
+            orderLabels: @Html.Raw(JsonSerializer.Serialize(orderLabels)),
+            orderValues: @Html.Raw(JsonSerializer.Serialize(orderValues)),
+            categoryLabels: @Html.Raw(JsonSerializer.Serialize(categoryLabels)),
+            categoryValues: @Html.Raw(JsonSerializer.Serialize(categoryValues)),
+            topBookLabels: @Html.Raw(JsonSerializer.Serialize(topBookLabels)),
+            topBookValues: @Html.Raw(JsonSerializer.Serialize(topBookValues))
+        };
+    </script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

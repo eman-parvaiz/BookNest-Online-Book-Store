@@ -1,0 +1,29 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+<h1 class="h3 mb-3">My Orders</h1>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">You have not placed any orders.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>#@order.OrderId</td>
+                        <td>@order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td>$@order.TotalAmount.ToString("0.00")</td>
+                        <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                        <td><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@order.OrderId">Details</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

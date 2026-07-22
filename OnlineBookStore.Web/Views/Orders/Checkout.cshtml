@@ -1,0 +1,32 @@
+@model Cart
+@{
+    ViewData["Title"] = "Checkout";
+    var total = Model.CartItems.Sum(i => i.Quantity * (i.Book?.Price ?? 0));
+}
+<h1 class="h3 mb-3">Checkout</h1>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Book</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <tr><td>@item.Book?.Title</td><td>@item.Quantity</td><td>$@item.Book?.Price.ToString("0.00")</td><td>$@(((item.Book?.Price ?? 0) * item.Quantity).ToString("0.00"))</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5">Order Summary</h2>
+                <p class="display-6">$@total.ToString("0.00")</p>
+                <form asp-action="Place" method="post">
+                    <button class="btn btn-success w-100">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

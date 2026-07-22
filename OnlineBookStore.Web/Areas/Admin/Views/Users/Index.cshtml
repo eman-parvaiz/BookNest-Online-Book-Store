@@ -1,0 +1,16 @@
+@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+<h1 class="h3 mb-3">Manage Customers</h1>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr><td>@user.FullName</td><td>@user.Email</td><td>@user.PhoneNumber</td><td>@user.City</td><td><a class="btn btn-sm btn-outline-primary" asp-action="Orders" asp-route-id="@user.Id">Order History</a></td></tr>
+            }
+        </tbody>
+    </table>
+</div>

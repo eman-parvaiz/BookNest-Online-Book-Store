@@ -1,0 +1,29 @@
+@model BookCatalogViewModel
+@{
+    ViewData["Title"] = "Books";
+}
+<div class="row align-items-end g-3 mb-4">
+    <div class="col-md-6">
+        <label class="form-label">Search</label>
+        <input id="bookSearch" class="form-control" value="@Model.Search" placeholder="Title, author, or ISBN" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Category</label>
+        <select id="categoryFilter" class="form-select">
+            <option value="">All categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.CategoryId" selected="@(Model.CategoryId == category.CategoryId)">@category.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button id="clearSearch" class="btn btn-outline-secondary w-100">Clear</button>
+    </div>
+</div>
+<div id="bookResults">
+    <partial name="_BookCards" model="Model.Books" />
+</div>
+@section Scripts {
+    <script src="~/js/books.js" asp-append-version="true"></script>
+}

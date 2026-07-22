@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineBookStore.Web", "OnlineBookStore.Web\OnlineBookStore.Web.csproj", "{F98BA8A4-3464-4F63-9655-35E6717B0182}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineBookStore.Data", "OnlineBookStore.Data\OnlineBookStore.Data.csproj", "{C915914F-A770-49E7-AE21-780E5BB34637}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineBookStore.Models", "OnlineBookStore.Models\OnlineBookStore.Models.csproj", "{1EF1D71F-9027-4D1D-B404-D31B9432DE8E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F98BA8A4-3464-4F63-9655-35E6717B0182}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F98BA8A4-3464-4F63-9655-35E6717B0182}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F98BA8A4-3464-4F63-9655-35E6717B0182}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F98BA8A4-3464-4F63-9655-35E6717B0182}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C915914F-A770-49E7-AE21-780E5BB34637}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C915914F-A770-49E7-AE21-780E5BB34637}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C915914F-A770-49E7-AE21-780E5BB34637}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C915914F-A770-49E7-AE21-780E5BB34637}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EF1D71F-9027-4D1D-B404-D31B9432DE8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EF1D71F-9027-4D1D-B404-D31B9432DE8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EF1D71F-9027-4D1D-B404-D31B9432DE8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EF1D71F-9027-4D1D-B404-D31B9432DE8E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
